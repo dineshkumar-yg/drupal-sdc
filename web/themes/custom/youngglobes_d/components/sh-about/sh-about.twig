@@ -1,0 +1,21 @@
+{% set icon = '@youngglobes_d/includes/icon.html.twig' %}
+<section class="about" data-screen-label="About">
+  <div class="about-grid">
+    {% if image and image.url %}<div class="about-media"><img src="{{ image.url }}" alt="{{ image.alt }}"></div>{% endif %}
+    <div class="about-body">
+      <div class="eyebrow">{{ eyebrow }}</div>
+      <h2>{{ title }}{% if title_accent %} <em>{{ title_accent }}</em>{% endif %}</h2>
+      {% if description %}<p>{{ description }}</p>{% endif %}
+      {% if stats is not empty %}
+      <div class="about-stats">
+        {% for s in stats %}<div class="as"><b>{{ s.number }}</b><small>{{ s.label }}</small></div>{% endfor %}
+      </div>
+      {% endif %}
+      {% if buttons is not empty %}
+      <div class="about-cta">
+        {% for b in buttons %}<a class="btn btn-{{ b.style|default('primary') }}" href="{{ b.url|default('#') }}">{{ b.label }} <span class="ar">{{ include(icon, { name: 'arrow' }) }}</span></a>{% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

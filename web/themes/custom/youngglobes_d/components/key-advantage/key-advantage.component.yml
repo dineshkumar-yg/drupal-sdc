@@ -1,0 +1,17 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: Key Advantage
+description: "counting number + title + description + list."
+status: stable
+props:
+  type: object
+  properties:
+    counting:
+      type: [string, "null"]
+      default: ""
+    title:
+      type: string
+    description:
+      type: [string, "null"]
+    list:
+      type: [string, "null"]
+      default: ""

@@ -1,0 +1,20 @@
+// SH Industries
+@use '../../css/variables' as *;
+
+.ind { background: $white; }
+.ind-photo-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; background: $line; border: 1px solid $line; border-radius: 4px; overflow: hidden; }
+.ind-photo {
+  margin: 0; background: $white; display: flex; flex-direction: column;
+  .ip-img {
+    aspect-ratio: 7/5; overflow: hidden; background: $mist-100; position: relative;
+    img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+  }
+  &:hover .ip-img img { transform: scale(1.05); }
+  figcaption { font-family: $ff-disp; font-weight: 600; font-size: 15px; letter-spacing: .01em; text-align: center; color: $ink; padding: 14px 8px; }
+}
+
+@media (max-width: $bp-lg) { .ind-photo-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: $bp-xs) {
+  .ind-photo-grid { grid-template-columns: repeat(2, 1fr); }
+  .ind-photo figcaption { font-size: 13.5px; padding: 11px 6px; }
+}

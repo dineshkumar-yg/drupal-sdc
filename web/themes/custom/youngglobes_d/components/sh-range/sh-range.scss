@@ -1,0 +1,53 @@
+// SH Press Range
+@use '../../css/variables' as *;
+
+.range {
+  background: $ink-900; color: #fff;
+  .section-head { h2 { color: #fff; } p { color: #aeb2b0; } }
+}
+.range-ctrl {
+  display: flex; gap: 8px;
+  button {
+    width: 46px; height: 46px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 2px; color: #fff;
+    display: flex; align-items: center; justify-content: center; transition: .15s;
+    &:hover { background: $orange; border-color: $orange; }
+  }
+}
+.range-scroller {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 300px; gap: 20px; overflow-x: auto;
+  scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+.rcard {
+  scroll-snap-align: start; background: $ink-850; border: 1px solid rgba(255, 255, 255, .09); border-radius: 5px;
+  overflow: hidden; display: flex; flex-direction: column; transition: .2s;
+  &:hover { border-color: rgba($c-orange, .55); transform: translateY(-4px); }
+  .rslot {
+    position: relative; aspect-ratio: 4/3.1;
+    background: repeating-linear-gradient(135deg, #2f3438 0 14px, #2b3034 14px 28px);
+    display: flex; align-items: center; justify-content: center; border-bottom: 1px solid rgba(255, 255, 255, .08);
+    // Drupal: placeholder when a platform has no photo
+    .rph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 18px; font-family: $ff-disp; font-weight: 600; font-size: 18px; color: $mist; background: $ink-900; letter-spacing: .02em; }
+  }
+  image-slot { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .rtag { position: absolute; left: 14px; top: 14px; font-family: $ff-disp; font-weight: 700; background: $orange; color: #fff; padding: 4px 10px; border-radius: 2px; font-size: 13px; letter-spacing: .03em; z-index: 2; }
+  .rbody {
+    padding: 22px;
+    h3 { font-size: 26px; line-height: 1; }
+    .rmodel { font-size: 13px; color: $mist; margin-top: 5px; letter-spacing: .02em; }
+  }
+  .specs {
+    margin-top: 18px; display: flex; flex-direction: column; gap: 0;
+    .sp {
+      display: flex; justify-content: space-between; align-items: center; padding: 9px 0;
+      border-top: 1px solid rgba(255, 255, 255, .09); font-size: 13.5px;
+      small { color: #9aa0a0; display: inline-flex; align-items: center; gap: 8px; }
+      b { font-family: $ff-disp; font-weight: 600; color: #fff; font-size: 15px; }
+    }
+  }
+  .rlink { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; color: $orange; font-weight: 600; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; .ar { transition: transform .18s; } }
+  &:hover .rlink .ar { transform: translateX(4px); }
+}
+
+@media (max-width: $bp-md) { .range-scroller { grid-auto-columns: 280px; } }
+@media (max-width: $bp-xs) { .range-scroller { grid-auto-columns: calc(100vw - 48px); } }

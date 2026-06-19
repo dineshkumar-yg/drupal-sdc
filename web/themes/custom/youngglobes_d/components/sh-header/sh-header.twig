@@ -1,0 +1,102 @@
+{#
+/**
+ * @file SH Header — top bar + main nav with dropdowns.
+ * Props: topbar { phone, email, links[] }, brand { logo, title, accent, subtitle, url },
+ *        menu [{ label, url, active, children[] }], cta { label, url }.
+ */
+#}
+{% set icon = '@youngglobes_d/includes/icon.html.twig' %}
+
+{% if topbar %}
+<div class="topbar">
+  <div class="wrap">
+    <div class="tb-left">
+      {% if topbar.phone %}<span>{{ include(icon, { name: 'phone', cls: 'ic' }) }} {{ topbar.phone }}</span>{% endif %}
+      {% if topbar.email %}<span>{{ include(icon, { name: 'mail', cls: 'ic' }) }} <a href="mailto:{{ topbar.email }}">{{ topbar.email }}</a></span>{% endif %}
+    </div>
+    <div class="tb-right">
+      {% for l in topbar.links %}
+        {% if not loop.first %}<span class="dot"></span>{% endif %}
+        <a href="{{ l.url|default('#') }}"{% if l.external %} target="_blank" rel="noopener"{% endif %}>{{ l.label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav">
+      {% if brand %}
+      <a class="brand" href="{{ brand.url|default('/') }}" aria-label="{{ brand.title|default('Home') }}">
+        {% if brand.logo %}<img src="{{ brand.logo }}" alt="{{ brand.title }}">{% endif %}
+        <span class="bt">
+          <b>{{ brand.title }}{% if brand.accent %}&nbsp;<em>{{ brand.accent }}</em>{% endif %}</b>
+          {% if brand.subtitle %}<small>{{ brand.subtitle }}</small>{% endif %}
+        </span>
+      </a>
+      {% endif %}
+
+      <ul class="mainnav">
+        {% for item in menu %}
+          {% if item.mega and mega is not empty %}
+          <li class="has-mega" id="productsNav">
+            <a class="navlink{{ item.active ? ' active' }}" href="{{ item.url|default('#') }}">{{ item.label }} {{ include(icon, { name: 'arrow', cls: 'chev' }) }}</a>
+            <div class="mega">
+              <div class="mega-inner">
+                <div class="mega-cats">
+                  {% for c in mega %}
+                  <a class="mega-cat{{ loop.first ? ' active' }}" data-i="{{ loop.index0 }}" href="{{ c.url|default('#') }}">
+                    <span class="num">{{ '%02d'|format(loop.index) }}</span>
+                    <span class="ci"><img src="{{ c.thumb }}" alt="" loading="lazy"></span>
+                    <span class="nm">{{ c.name }}</span>
+                    <span class="go">{{ include(icon, { name: 'arrow' }) }}</span>
+                  </a>
+                  {% endfor %}
+                </div>
+                <div class="mega-panel">
+                  {% for c in mega %}
+                  <div class="mega-detail{{ loop.first ? ' active' }}" data-i="{{ loop.index0 }}">
+                    <div class="mega-products">
+                      <div class="mega-ph"><div><h4>{{ c.name }} Press</h4><p>{{ c.blurb }}</p></div><span class="cnt">{{ c.products|length }} models</span></div>
+                      <div class="pgrid">
+                        {% for p in c.products %}<a class="pitem" href="#"><span class="ton">{{ p.ton }}T</span><span class="pn">{{ p.name }} Press</span></a>{% endfor %}
+                      </div>
+                    </div>
+                    <div class="mega-feature">
+                      <div class="fimg"><img src="{{ c.thumb }}" alt="{{ c.name }}"></div>
+                      <div class="fcap">
+                        <div class="el">Capacity {{ c.lo == c.hi ? c.lo : c.lo ~ '–' ~ c.hi }}T</div>
+                        <p>Engineered for {{ c.short|lower }} production.</p>
+                        <a class="link-arrow" href="{{ c.url|default('#') }}">View category {{ include(icon, { name: 'arrow', cls: 'ar' }) }}</a>
+                      </div>
+                    </div>
+                  </div>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+            <ul class="mob-cat-list">{% for c in mega %}<li><a href="{{ c.url|default('#') }}">{{ c.name }}</a></li>{% endfor %}</ul>
+          </li>
+          {% elseif item.children is not empty %}
+          <li class="has-drop">
+            <a class="navlink{{ item.active ? ' active' }}" href="{{ item.url|default('#') }}">{{ item.label }} {{ include(icon, { name: 'arrow', cls: 'chev' }) }}</a>
+            <div class="drop-menu">
+              {% for c in item.children %}<a href="{{ c.url|default('#') }}">{{ c.label }}</a>{% endfor %}
+            </div>
+          </li>
+          {% else %}
+          <li><a class="navlink{{ item.active ? ' active' }}" href="{{ item.url|default('#') }}">{{ item.label }}</a></li>
+          {% endif %}
+        {% endfor %}
+        {% if cta %}<li class="mob-cta"><a class="btn btn-primary" href="{{ cta.url|default('#') }}">{{ cta.label }}</a></li>{% endif %}
+      </ul>
+
+      <div class="nav-right">
+        <button class="nav-search" aria-label="Search">{{ include(icon, { name: 'search' }) }}</button>
+        {% if cta %}<a class="btn btn-primary" href="{{ cta.url|default('#') }}">{{ cta.label }}</a>{% endif %}
+        <button class="burger" id="burger" aria-label="Menu">{{ include(icon, { name: 'arrow' }) }}</button>
+      </div>
+    </nav>
+  </div>
+</header>

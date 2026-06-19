@@ -1,0 +1,63 @@
+.keyadvantage-card{
+        padding: 26px 24px;
+        border: 1px solid rgba(255, 255, 255, .09);
+        border-radius: 6px;
+        background: #2e3438;
+        transition: .2s;
+        position: relative;
+        overflow: hidden;
+        &:after{
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgb(255, 179, 0);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: .25s;
+        }
+    .count-num{
+        font-family: var(--ff-disp);
+        font-size: 38px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, .1);
+        line-height: 1;
+        margin-bottom: 12px;
+    }
+    .keyadvantage-title{
+        font-size: 17px;
+    margin-bottom: 12px;
+    color: #fff;
+    }
+    .keyadvantage-desc{
+            position: relative;
+            font-size: 15px;
+            color: #9aa0a0;
+            line-height: 1.5;
+    }
+    .keyadvantage-list{
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        li{
+            position: relative;
+            padding-left: 16px;
+            font-size: 13.5px;
+            color: #9aa0a0;
+            line-height: 1.5;
+            &:before{
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 8px;
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background:rgb(255, 179, 0);
+            }
+        }
+    }
+}

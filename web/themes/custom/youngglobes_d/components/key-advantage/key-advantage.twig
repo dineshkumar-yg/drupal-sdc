@@ -1,0 +1,23 @@
+{#
+/**
+ * @file Key Advantage
+ * Props: counting, title (required), description, list
+ */
+#}
+<div class="keyadvantage-card p-4">
+    {% if counting %}
+    <span class="count-num">{{ counting }}</span>
+    {% endif %}
+    <h3 class="keyadvantage-title">{{ title }}</h3>
+    {% if description %}
+    <p class="keyadvantage-desc">{{ description }}</p>
+    {% endif %}
+
+    {% if list is not empty %}
+    <ul class="keyadvantage-list">
+        {% for item in list %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>

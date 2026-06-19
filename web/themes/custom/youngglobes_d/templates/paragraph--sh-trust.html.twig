@@ -1,0 +1,5 @@
+{% set items = [] %}
+{% for it in paragraph.field_items %}{% set e = it.entity %}
+  {% set items = items|merge([{ icon: e.field_icon.value, big: e.field_number.value, small: e.field_label.value }]) %}
+{% endfor %}
+{% embed 'youngglobes_d:sh-trust' with { items: items } %}{% endembed %}

@@ -1,0 +1,32 @@
+// SH Trust Bar
+@use '../../css/variables' as *;
+
+.trust { background: $ink; color: #fff; border-top: 1px solid rgba(255, 255, 255, .07); }
+.trust-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  .ti {
+    display: flex; align-items: center; gap: 16px; padding: 26px 28px;
+    & + .ti { border-left: 1px solid rgba(255, 255, 255, .1); }
+    .ic { width: 38px; height: 38px; color: $orange; flex-shrink: 0; }
+    b { font-family: $ff-disp; font-weight: 700; font-size: 20px; display: block; line-height: 1; }
+    small { font-size: 12.5px; color: $mist; letter-spacing: .02em; }
+  }
+}
+
+@media (max-width: $bp-xl) {
+  .trust-row {
+    grid-template-columns: repeat(2, 1fr);
+    .ti:nth-child(3) { border-left: none; }
+    .ti:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .1); }
+  }
+}
+@media (max-width: $bp-sm) {
+  .trust-row .ti { padding: 20px 18px; }
+}
+@media (max-width: $bp-xs) {
+  .trust-row {
+    grid-template-columns: 1fr;
+    .ti + .ti { border-left: none; border-top: 1px solid rgba(255, 255, 255, .1); }
+    .ti:nth-child(3) { border-top: 1px solid rgba(255, 255, 255, .1); }
+  }
+}

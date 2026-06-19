@@ -1,0 +1,15 @@
+<section class="flags">
+  <div class="wrap">
+    <div class="fl-head">
+      <h3>{{ title }}{% if title_accent %} <em>{{ title_accent }}</em>{% endif %}</h3>
+      {% if description %}<p>{{ description }}</p>{% endif %}
+    </div>
+  </div>
+  <div class="flagrail"><div class="flagtrack">
+    {% for pass in 1..2 %}
+      {% for f in flags %}
+        <span class="flagchip"><img src="https://flagcdn.com/w40/{{ f.code }}.png" alt="{{ f.name }}" loading="lazy"><span>{{ f.name }}</span></span>
+      {% endfor %}
+    {% endfor %}
+  </div></div>
+</section>

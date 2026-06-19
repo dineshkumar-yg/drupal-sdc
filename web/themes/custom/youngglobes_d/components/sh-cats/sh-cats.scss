@@ -1,0 +1,54 @@
+// SH Product Categories (3-up + grid)
+@use '../../css/variables' as *;
+
+.cats { background: $white; }
+.cat3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.catcard {
+  position: relative; background: $paper; border: 1px solid $line; border-radius: 4px;
+  overflow: hidden; display: flex; flex-direction: column; transition: .2s; min-height: 0;
+  &:hover { box-shadow: $shadow-md; transform: translateY(-4px); border-color: $mist; }
+  .cimg {
+    aspect-ratio: 16/11; overflow: hidden; background: $mist-100; position: relative;
+    img { width: 100%; height: 100%; object-fit: cover; transition: .4s; }
+    .badge { position: absolute; left: 14px; top: 14px; background: $ink-900; color: #fff; font-family: $ff-disp; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 5px 10px; border-radius: 2px; }
+  }
+  &:hover .cimg img { transform: scale(1.05); }
+  .cbody {
+    padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1;
+    h3 { font-size: 23px; line-height: 1.02; }
+    p { font-size: 14px; color: $muted; margin: 9px 0 18px; flex: 1; }
+  }
+  .cmeta {
+    display: flex; align-items: center; justify-content: space-between; border-top: 1px solid $line; padding-top: 15px;
+    .rng { font-family: $ff-disp; font-size: 14px; color: $ink; letter-spacing: .02em; b { color: $orange; } }
+  }
+}
+
+.allcats {
+  margin-top: 18px; border: 1px solid $line; border-radius: 4px; background: $paper; overflow: hidden;
+  summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 20px 26px; font-family: $ff-disp; font-size: 20px; color: $ink;
+    &::-webkit-details-marker { display: none; }
+    .hint { font-family: $ff-body; font-size: 13px; color: $muted; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: .06em; }
+    .chev { transition: .2s; }
+  }
+  &[open] summary { border-bottom: 1px solid $line; .chev { transform: rotate(180deg); } }
+}
+.catgrid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: $line;
+  a {
+    display: flex; align-items: center; gap: 12px; background: $white; padding: 15px 18px; transition: .13s;
+    &:hover { background: $orange-tint; }
+    .ci { width: 42px; height: 42px; border-radius: 3px; overflow: hidden; background: $mist-100; flex-shrink: 0; img { width: 100%; height: 100%; object-fit: cover; } }
+    .ct {
+      b { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.15; }
+      small { font-size: 11.5px; color: $muted; font-family: $ff-disp; letter-spacing: .03em; }
+    }
+  }
+}
+
+@media (max-width: $bp-xl) { .catgrid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: $bp-md) { .cat3 { grid-template-columns: 1fr; } }
+@media (max-width: $bp-sm) { .catgrid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: $bp-xs) { .catgrid { grid-template-columns: 1fr; } }

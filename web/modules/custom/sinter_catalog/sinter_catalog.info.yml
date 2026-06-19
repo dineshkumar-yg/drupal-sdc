@@ -1,0 +1,5 @@
+name: Sinter Catalog
+type: module
+description: 'Real category landing pages (/categories/{slug}) driven by the Home page cat_card/cat_product content.'
+core_version_requirement: ^11
+package: Sinter

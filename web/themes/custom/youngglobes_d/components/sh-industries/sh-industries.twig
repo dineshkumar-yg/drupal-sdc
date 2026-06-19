@@ -1,0 +1,19 @@
+<section class="section ind">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">{{ eyebrow }}</div>
+        <h2>{{ title }}</h2>
+      </div>
+      {% if intro %}<p>{{ intro }}</p>{% endif %}
+    </div>
+    <div class="ind-photo-grid">
+      {% for it in items %}
+      <figure class="ind-photo">
+        <span class="ip-img"><img src="{{ it.image.url }}" alt="{{ it.title }}" loading="lazy"></span>
+        <figcaption>{{ it.title }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,11 @@
+{% set items = [] %}
+{% for it in paragraph.field_items %}{% set e = it.entity %}
+  {% set img = e.field_image.entity ? { url: file_url(e.field_image.entity.uri.value) } : null %}
+  {% set items = items|merge([{ title: e.field_title.value, image: img }]) %}
+{% endfor %}
+{% embed 'youngglobes_d:sh-industries' with {
+  eyebrow: paragraph.field_eyebrow.value,
+  title: paragraph.field_title.value,
+  intro: paragraph.field_description.value,
+  items: items,
+} %}{% endembed %}

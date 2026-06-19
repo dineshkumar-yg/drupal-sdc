@@ -1,0 +1,182 @@
+// =============================================================
+//  HERO BANNER
+//  variant:     large | header | range   (overall layout)
+//  stats_style: inline | boxed           (independent toggle)
+//  Uses global --sh-* tokens.
+// =============================================================
+
+.hero {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--sh-text-on-dark);
+  overflow: hidden;
+
+  &.hero--no-image { background-color: var(--sh-ink); }
+
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      90deg,
+      rgba(20, 24, 31, 0.94) 0%,
+      rgba(20, 24, 31, 0.80) 38%,
+      rgba(20, 24, 31, 0.35) 72%,
+      rgba(20, 24, 31, 0.15) 100%
+    );
+  }
+  // no scrim needed when there's no image (solid bg already dark)
+  &.hero--no-image .hero__scrim { display: none; }
+
+  &__inner {
+    position: relative;
+    z-index: 2;
+    padding-block: var(--sh-space-12);
+  }
+
+  &__content { max-width: 620px; }
+
+  // ---- eyebrow with leading orange rule ----
+  &__tagline {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sh-space-3);
+    font-family: var(--sh-font-body);
+    font-size: var(--sh-fs-xs);
+    font-weight: var(--sh-fw-semibold);
+    letter-spacing: var(--sh-ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--sh-text-on-dark);
+    margin-bottom: var(--sh-space-4);
+  }
+  &__rule {
+    display: inline-block;
+    width: 32px;
+    height: 2px;
+    background: var(--sh-brand);
+  }
+
+  &__title {
+    font-family: var(--sh-font-display);
+    font-weight: var(--sh-fw-bold);
+    line-height: var(--sh-lh-tight);
+    color: var(--sh-text-on-dark);
+    margin: 0 0 var(--sh-space-4);
+  }
+
+  &__desc {
+    font-size: var(--sh-fs-lg);
+    color: var(--sh-text-on-dark-mut);
+    margin-bottom: var(--sh-space-6);
+    max-width: 48ch;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sh-space-3);
+    margin-bottom: var(--sh-space-8);
+  }
+
+  // ---- stat item shared ----
+  &__stat-num {
+    font-family: var(--sh-font-display);
+    font-size: var(--sh-fs-2xl);
+    font-weight: var(--sh-fw-bold);
+    line-height: 1;
+    color: var(--sh-text-on-dark);
+  }
+  &__stat-label {
+    display: block;
+    font-size: var(--sh-fs-xs);
+    letter-spacing: var(--sh-ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--sh-text-on-dark-mut);
+    margin-top: var(--sh-space-2);
+  }
+}
+
+// -------------------------------------------------------------
+//  STATS STYLE: inline  (row with vertical dividers)
+// -------------------------------------------------------------
+.hero__stats--inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  .hero__stat {
+    padding-inline: var(--sh-space-6);
+    border-left: 1px solid var(--sh-ink-3);
+  }
+  .hero__stat:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+// -------------------------------------------------------------
+//  STATS STYLE: boxed  (bordered panel, Image 3 style)
+// -------------------------------------------------------------
+.hero__stats--boxed {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--sh-ink-3);
+  border-radius: var(--sh-radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+
+  .hero__stat {
+    padding: var(--sh-space-5) var(--sh-space-6);
+    border-left: 1px solid var(--sh-ink-3);
+  }
+  .hero__stat:first-child { border-left: 0; }
+}
+
+// -------------------------------------------------------------
+//  VARIANT: large  (tall homepage hero)
+// -------------------------------------------------------------
+.hero--large {
+  .hero__inner { padding-block: var(--sh-space-12); min-height: 86vh; display: flex; align-items: center; }
+  .hero__content { max-width: 640px; }
+  .hero__title { font-size: var(--sh-fs-4xl); }
+}
+
+// -------------------------------------------------------------
+//  VARIANT: header  (compact page header — title + short desc)
+// -------------------------------------------------------------
+.hero--header {
+  .hero__inner { padding-block: var(--sh-space-10); }
+  .hero__title { font-size: var(--sh-fs-3xl); }
+  // accent orange rule along the bottom edge
+  border-bottom: 3px solid var(--sh-brand);
+}
+
+// -------------------------------------------------------------
+//  VARIANT: range  (medium hero, pairs well with boxed stats)
+// -------------------------------------------------------------
+.hero--range {
+  .hero__inner { padding-block: var(--sh-space-10); }
+  .hero__title { font-size: var(--sh-fs-3xl); }
+  .hero__content { max-width: 680px; }
+}
+
+// -------------------------------------------------------------
+//  Responsive
+// -------------------------------------------------------------
+@media (max-width: 767px) {
+  .hero--large .hero__title { font-size: var(--sh-fs-3xl); }
+  .hero--large .hero__inner { min-height: 70vh; }
+  .hero__inner { padding-block: var(--sh-space-8); }
+
+  .hero__stats--inline {
+    gap: var(--sh-space-2);
+    .hero__stat {
+      padding-inline: var(--sh-space-4);
+    }
+  }
+  .hero__stats--boxed .hero__stat {
+    padding: var(--sh-space-4);
+  }
+}

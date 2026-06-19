@@ -1,0 +1,20 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: SH Category Page
+description: "Category landing page: banner + sticky sidebar (all categories) + main area with description, tonnage filter toolbar and product cards (demo categories.html markup)."
+status: stable
+props:
+  type: object
+  properties:
+    banner:
+      type: [object, "null"]
+      description: "{ title, blurb, image }"
+    sidebar:
+      type: array
+      default: []
+      description: "[{ num, slug, name, thumb, count, active }]"
+    active:
+      type: [object, "null"]
+      description: "Active category { name, short, blurb, lo, hi, count, products:[{ton,name,thumb}] }"
+    cta:
+      type: [object, "null"]
+      description: "{ title, buttons:[{label,url,style}] }"

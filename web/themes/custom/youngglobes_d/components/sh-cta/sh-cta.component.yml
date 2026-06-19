@@ -1,0 +1,9 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: SH CTA Strip
+description: "Full-width call-to-action strip with heading and buttons (demo .ctastrip markup)."
+status: stable
+props:
+  type: object
+  properties:
+    title: { type: string }
+    buttons: { type: array, default: [] }

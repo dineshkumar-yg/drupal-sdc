@@ -1,0 +1,63 @@
+.keyadvantage-card {
+  padding: 26px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 6px;
+  background: #2e3438;
+  transition: 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.keyadvantage-card:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgb(255, 179, 0);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: 0.25s;
+}
+.keyadvantage-card .count-num {
+  font-family: var(--ff-disp);
+  font-size: 38px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.1);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.keyadvantage-card .keyadvantage-title {
+  font-size: 17px;
+  margin-bottom: 12px;
+  color: #fff;
+}
+.keyadvantage-card .keyadvantage-desc {
+  position: relative;
+  font-size: 15px;
+  color: #9aa0a0;
+  line-height: 1.5;
+}
+.keyadvantage-card .keyadvantage-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.keyadvantage-card .keyadvantage-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.5px;
+  color: #9aa0a0;
+  line-height: 1.5;
+}
+.keyadvantage-card .keyadvantage-list li:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(255, 179, 0);
+}

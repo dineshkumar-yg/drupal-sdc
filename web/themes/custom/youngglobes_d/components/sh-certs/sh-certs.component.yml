@@ -1,0 +1,11 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: SH Certifications
+description: "Section head + strip of certification logos (demo .certs markup)."
+status: stable
+props:
+  type: object
+  properties:
+    eyebrow: { type: [string, "null"] }
+    title: { type: string }
+    intro: { type: [string, "null"] }
+    items: { type: array, default: [] }

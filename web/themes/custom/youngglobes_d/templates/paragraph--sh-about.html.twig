@@ -1,0 +1,16 @@
+{% set stats = [] %}
+{% for it in paragraph.field_stats %}{% set s = it.entity %}
+  {% set stats = stats|merge([{ number: s.field_number.value, label: s.field_label.value }]) %}
+{% endfor %}
+{% set buttons = [] %}
+{% for it in paragraph.field_buttons %}{% set b = it.entity %}
+  {% set buttons = buttons|merge([{ label: b.field_label.value, url: b.field_url.0.url ?? (b.field_url.value ?? '#'), style: b.field_style.value|default('primary') }]) %}
+{% endfor %}
+{% set image = paragraph.field_image.entity ? { url: file_url(paragraph.field_image.entity.uri.value), alt: paragraph.field_title.value } : null %}
+{% embed 'youngglobes_d:sh-about' with {
+  eyebrow: paragraph.field_eyebrow.value,
+  title: paragraph.field_title.value,
+  title_accent: paragraph.field_title_accent.value,
+  description: paragraph.field_description.value,
+  image: image, stats: stats, buttons: buttons,
+} %}{% endembed %}

@@ -1,0 +1,81 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: Hero Banner
+description: "Hero section with background image (or colour fallback), tagline, title, description, buttons and stats. Layout variant and stats style are controlled separately."
+status: stable
+props:
+  type: object
+  properties:
+    tagline:
+      type: [string, "null"]
+      default: ""
+      title: "Tagline"
+      description: "Small eyebrow text. A short orange rule is drawn before it."
+    title:
+      type: string
+      title: "Title"
+      description: "Main heading (required)."
+    title_accent:
+      type: [string, "null"]
+      default: ""
+      title: "Title accent"
+      description: "Trailing part of the title shown in the brand colour."
+    description:
+      type: [string, "null"]
+      default: ""
+      title: "Description"
+    image:
+      type: [object, "null"]
+      title: "Background image"
+      properties:
+        url:
+          type: string
+        alt:
+          type: [string, "null"]
+          default: ""
+    bg_color:
+      type: [string, "null"]
+      default: ""
+      title: "Background colour"
+      description: "Fallback colour (hex) when no image is set. Defaults to brand ink."
+    variant:
+      type: string
+      title: "Layout variant"
+      enum: ["large", "header", "range"]
+      default: "large"
+      description: "large = tall homepage hero. header = compact page header. range = medium hero (good with boxed stats)."
+    stats_style:
+      type: string
+      title: "Stats style"
+      enum: ["inline", "boxed"]
+      default: "inline"
+      description: "inline = stats in a row with vertical dividers. boxed = stats grouped inside a bordered panel."
+    buttons:
+      type: array
+      title: "Buttons"
+      default: []
+      items:
+        type: object
+        properties:
+          label:
+            type: string
+          url:
+            type: [string, "null"]
+            default: "#"
+          style:
+            type: string
+            enum: ["primary", "ghost"]
+            default: "primary"
+    stats:
+      type: array
+      title: "Stats"
+      default: []
+      items:
+        type: object
+        properties:
+          number:
+            type: string
+          accent:
+            type: [string, "null"]
+            default: ""
+          label:
+            type: string

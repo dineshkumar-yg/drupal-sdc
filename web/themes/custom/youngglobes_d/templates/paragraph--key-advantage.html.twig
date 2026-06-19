@@ -1,0 +1,12 @@
+{% set list_items = [] %}
+{% for item in content.field_keylist['#items'] %}
+{% set list_items = list_items|merge([item.value]) %}
+{% endfor %}
+
+{% embed 'youngglobes_d:key-advantage' with {
+  counting: content.field_counting|render|striptags|trim,
+  title: content.field_keytitle|render|striptags|trim,
+  description: content.field_keydescription|render|striptags|trim,
+  list: list_items,
+} %}
+{% endembed %}

@@ -1,0 +1,35 @@
+{% set icon = '@youngglobes_d/includes/icon.html.twig' %}
+<section class="section global">
+  <div class="wrap">
+    <div class="map-wrap">
+      <div class="map-left">
+        <div class="eyebrow">{{ eyebrow }}</div>
+        <h2>{{ title }}{% if title_accent %} <em>{{ title_accent }}</em>{% endif %}</h2>
+        {% if description %}<p>{{ description }}</p>{% endif %}
+        {% if stats is not empty %}
+        <div class="map-stats">
+          {% for s in stats %}
+          <div class="ms"><span class="ic">{{ include(icon, { name: s.icon|default('globe') }) }}</span><div><b>{{ s.big }}</b><small>{{ s.small }}</small></div></div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if legend is not empty %}
+        <div class="map-legend">
+          {% for l in legend %}<span class="lc"><img src="https://flagcdn.com/w40/{{ l.code }}.png" alt=""> {{ l.name }}</span>{% endfor %}
+          {% if more_count %}<span class="lc">+{{ more_count }} more</span>{% endif %}
+        </div>
+        {% endif %}
+      </div>
+      <div class="map-canvas">
+        <div class="map-frame">
+          {% if map and map.url %}<img src="{{ map.url }}" alt="Global presence map" class="map-img">{% endif %}
+          {% for p in pins %}
+          <span class="map-pin" style="left:{{ p.x }}%;top:{{ p.y }}%" title="{{ p.name }}">
+            <span class="mp-pulse"></span><span class="mp-ring"></span><span class="mp-dot"></span>
+          </span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

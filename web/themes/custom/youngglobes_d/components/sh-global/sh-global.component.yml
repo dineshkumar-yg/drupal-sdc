@@ -1,0 +1,16 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: SH Global Presence
+description: "Map with positioned pins, copy, stats and flag legend (demo .global markup)."
+status: stable
+props:
+  type: object
+  properties:
+    eyebrow: { type: [string, "null"] }
+    title: { type: string }
+    title_accent: { type: [string, "null"] }
+    description: { type: [string, "null"] }
+    map: { type: [object, "null"] }
+    stats: { type: array, default: [] }
+    legend: { type: array, default: [] }
+    more_count: { type: [integer, "null"] }
+    pins: { type: array, default: [] }

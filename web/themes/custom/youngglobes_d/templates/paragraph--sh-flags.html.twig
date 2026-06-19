@@ -1,0 +1,10 @@
+{% set flags = [] %}
+{% for it in paragraph.field_items %}{% set e = it.entity %}
+  {% set flags = flags|merge([{ code: e.field_code.value, name: e.field_label.value }]) %}
+{% endfor %}
+{% embed 'youngglobes_d:sh-flags' with {
+  title: paragraph.field_title.value,
+  title_accent: paragraph.field_title_accent.value,
+  description: paragraph.field_description.value,
+  flags: flags,
+} %}{% endembed %}

@@ -1,0 +1,14 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: SH About Band
+description: "Image + copy band with stats and CTA (demo .about markup)."
+status: stable
+props:
+  type: object
+  properties:
+    eyebrow: { type: [string, "null"] }
+    title: { type: string }
+    title_accent: { type: [string, "null"] }
+    description: { type: [string, "null"] }
+    image: { type: [object, "null"] }
+    stats: { type: array, default: [] }
+    buttons: { type: array, default: [] }

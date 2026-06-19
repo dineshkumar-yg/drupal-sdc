@@ -1,0 +1,8 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: SH Trust Bar
+description: "Trust bar row of icon + bold + small items (demo .trust markup)."
+status: stable
+props:
+  type: object
+  properties:
+    items: { type: array, default: [] }

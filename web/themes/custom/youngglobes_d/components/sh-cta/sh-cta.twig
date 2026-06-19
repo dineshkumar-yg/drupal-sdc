@@ -1,0 +1,10 @@
+<section class="ctastrip">
+  <div class="wrap">
+    <h2>{{ title }}</h2>
+    {% if buttons is not empty %}
+    <div class="cta-actions">
+      {% for b in buttons %}<a class="btn btn-{{ b.style|default('light') }}" href="{{ b.url|default('#') }}">{{ b.label }}</a>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>

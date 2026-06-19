@@ -1,0 +1,24 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: SH Header
+description: "Top bar + main navigation with dropdown menus (demo .topbar / .site-header markup). Menu is data-driven via props."
+status: stable
+props:
+  type: object
+  properties:
+    topbar:
+      type: [object, "null"]
+      description: "{ phone, email, links: [{label,url,external}] }"
+    brand:
+      type: [object, "null"]
+      description: "{ logo, title, accent, subtitle, url }"
+    menu:
+      type: array
+      default: []
+      description: "[{ label, url, active, mega, children: [{label,url}] }]"
+    mega:
+      type: array
+      default: []
+      description: "Catalogue for the mega menu: [{ name, short, blurb, thumb, lo, hi, products:[{ton,name}] }]"
+    cta:
+      type: [object, "null"]
+      description: "{ label, url }"

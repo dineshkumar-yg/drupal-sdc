@@ -1,0 +1,9 @@
+$brand: #e8521f;
+
+.feature-card {
+    background-color: #e8521f;
+  &__title {
+    color: $brand;
+    font-weight: 700;
+  }
+}

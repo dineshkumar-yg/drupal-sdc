@@ -1,0 +1,52 @@
+{#
+/**
+ * @file SH Footer — brand + columns + contact + bottom bar.
+ */
+#}
+{% set icon = '@youngglobes_d/includes/icon.html.twig' %}
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-main">
+      {% if brand %}
+      <div class="foot-brand">
+        <a class="brand" href="{{ brand.url|default('/') }}">
+          {% if brand.logo %}<img src="{{ brand.logo }}" alt="{{ brand.title }}" style="height:46px">{% endif %}
+          <span class="bt"><b style="font-size:21px">{{ brand.title }}{% if brand.accent %}&nbsp;<em>{{ brand.accent }}</em>{% endif %}</b>{% if brand.subtitle %}<small>{{ brand.subtitle }}</small>{% endif %}</span>
+        </a>
+        {% if brand.blurb %}<p>{{ brand.blurb }}</p>{% endif %}
+        {% if social is not empty %}
+        <div class="foot-social">
+          {% for s in social %}<a href="{{ s.url|default('#') }}" aria-label="{{ s.aria }}">{{ include(icon, { name: s.icon|default('web') }) }}</a>{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      {% for col in columns %}
+      <div class="foot-col">
+        <h5>{{ col.title }}</h5>
+        <ul>
+          {% for l in col.links %}<li><a href="{{ l.url|default('#') }}">{{ l.label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+
+      {% if contact %}
+      <div class="foot-col foot-contact">
+        <h5>{{ contact.title|default('Contact Us') }}</h5>
+        {% for c in contact.items %}
+        <div class="fc"><span class="ic">{{ include(icon, { name: c.icon|default('pin') }) }}</span><div><b>{% if c.url %}<a href="{{ c.url }}">{{ c.primary }}</a>{% else %}{{ c.primary }}{% endif %}</b><span>{{ c.secondary }}</span></div></div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% if bottom %}
+  <div class="foot-bottom">
+    <div class="wrap">
+      <span>{{ bottom.copyright }}</span>
+      <span class="fb-links">{% for l in bottom.links %}<a href="{{ l.url|default('#') }}">{{ l.label }}</a>{% endfor %}</span>
+    </div>
+  </div>
+  {% endif %}
+</footer>

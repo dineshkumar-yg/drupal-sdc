@@ -1,0 +1,11 @@
+{
+  "name": "youngglobes_d",
+  "version": "1.0.0",
+  "scripts": {
+    "sass": "sass --watch components:components css/site.scss:css/site.css --style=expanded --no-source-map",
+    "sass:build": "sass components:components css/site.scss:css/site.css --style=expanded --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "1.69.5"
+  }
+}

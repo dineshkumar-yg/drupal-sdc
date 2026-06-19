@@ -1,0 +1,28 @@
+{% set stats = [] %}
+{% for it in paragraph.field_items %}{% set e = it.entity %}
+  {% set stats = stats|merge([{ icon: e.field_icon.value, big: e.field_number.value, small: e.field_label.value }]) %}
+{% endfor %}
+{% set legend = [] %}
+{% for it in paragraph.field_legend %}{% set e = it.entity %}
+  {% set legend = legend|merge([{ code: e.field_code.value, name: e.field_label.value }]) %}
+{% endfor %}
+{% set map = paragraph.field_image.entity ? { url: file_url(paragraph.field_image.entity.uri.value) } : null %}
+{# Pin coordinates are layout data tied to the map image (left%, top%, label). #}
+{% set pins = [
+  {x:20.5,y:34.0,name:'Canada'},{x:48.7,y:38.8,name:'Netherlands'},{x:47.7,y:41.6,name:'France'},
+  {x:46.8,y:50.5,name:'Algeria'},{x:43.5,y:55.6,name:'Senegal'},{x:56.5,y:43.6,name:'Armenia'},
+  {x:66.7,y:54.8,name:'India'},{x:67.2,y:52.0,name:'Nepal'},{x:75.6,y:65.5,name:'Indonesia'},
+  {x:78.8,y:67.6,name:'Timor-Leste'},{x:79.7,y:78.2,name:'Australia'},{x:57.8,y:59.2,name:'Ethiopia'},
+  {x:55.6,y:62.6,name:'Uganda'},{x:55.2,y:72.6,name:'Zimbabwe'},{x:54.6,y:79.5,name:'South Africa'},
+  {x:35.3,y:59.5,name:'Barbados'},{x:34.5,y:60.0,name:'Bonaire'},{x:34.2,y:60.4,name:'Curaçao'},
+  {x:36.3,y:62.6,name:'Suriname'},{x:35.7,y:64.0,name:'Guyana'}
+] %}
+{% embed 'youngglobes_d:sh-global' with {
+  eyebrow: paragraph.field_eyebrow.value,
+  title: paragraph.field_title.value,
+  title_accent: paragraph.field_title_accent.value,
+  description: paragraph.field_description.value,
+  map: map, stats: stats, legend: legend,
+  more_count: paragraph.field_more_count.value,
+  pins: pins,
+} %}{% endembed %}

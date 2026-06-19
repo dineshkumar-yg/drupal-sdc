@@ -1,0 +1,70 @@
+{#
+/**
+ * @file Sinter Hydraulics page wrapper.
+ * Header + footer are SDC components. The main menu comes from Drupal's
+ * 'main' menu (Structure → Menus), prepared as `main_menu_tree` in
+ * youngglobes_d_preprocess_page().
+ */
+#}
+{% set logo = base_path ~ directory ~ '/logo.png' %}
+
+{% embed 'youngglobes_d:sh-header' with {
+  topbar: {
+    phone: '+91 92441 40560',
+    email: 'info@sinterhydraulics.com',
+    links: [
+      { label: 'Sinter Machines ↗', url: 'https://www.sintermachines.com/', external: true },
+      { label: 'Download Catalogue', url: '#' }
+    ],
+  },
+  brand: { logo: logo, title: 'SINTER', accent: 'HYDRAULICS', subtitle: 'A Division of Sinter Machines', url: front_page },
+  menu: main_menu_tree,
+  mega: mega_categories,
+  cta: { label: 'Request Quote', url: '#' },
+} %}{% endembed %}
+
+{# Admin/help/messages regions kept for Drupal back-end usability. #}
+{{ page.breadcrumb }}
+{{ page.highlighted }}
+{{ page.help }}
+
+<main role="main">
+  <a id="main-content" tabindex="-1"></a>
+  {{ page.content }}
+</main>
+
+{% embed 'youngglobes_d:sh-footer' with {
+  brand: {
+    logo: logo, title: 'SINTER', accent: 'HYDRAULICS', subtitle: 'A Division of Sinter Machines',
+    url: front_page,
+    blurb: 'High-performance hydraulic press machines for modern manufacturing — 100T to 3000T.',
+  },
+  social: [
+    { icon: 'web', aria: 'LinkedIn', url: '#' },
+    { icon: 'mail', aria: 'Email', url: 'mailto:info@sinterhydraulics.com' },
+    { icon: 'web', aria: 'Website', url: '#' }
+  ],
+  columns: [
+    { title: 'Press Systems', links: [
+      { label: 'Plastics Sand Composite', url: '#' }, { label: 'SMC / BMC / FRP Composite', url: '#' },
+      { label: 'Powder Metallurgy', url: '#' }, { label: 'Deep Drawing & Stamping', url: '#' },
+      { label: 'Hot & Cold Forging', url: '#' }, { label: 'All 16 categories →', url: '#' }
+    ] },
+    { title: 'Company', links: [
+      { label: 'About Us', url: '#' }, { label: 'Manufacturing Facility', url: '#' },
+      { label: 'Certifications', url: '#' }, { label: 'Global Presence', url: '#' },
+      { label: 'News & Events', url: '#' }, { label: 'Careers', url: '#' }
+    ] }
+  ],
+  contact: { title: 'Contact Us', items: [
+    { icon: 'phone', primary: '+91 92441 40560', secondary: 'Mon–Sat, 9:00–18:00 IST' },
+    { icon: 'mail', primary: 'info@sinterhydraulics.com', secondary: 'Sales & engineering', url: 'mailto:info@sinterhydraulics.com' },
+    { icon: 'pin', primary: 'Sinter Hydraulics', secondary: 'Manufacturing Facility, India' }
+  ] },
+  bottom: {
+    copyright: '© 2026 Sinter Hydraulics — A Division of Sinter Machines. All rights reserved.',
+    links: [
+      { label: 'Privacy Policy', url: '#' }, { label: 'Terms & Conditions', url: '#' }, { label: 'Sitemap', url: '#' }
+    ],
+  },
+} %}{% endembed %}

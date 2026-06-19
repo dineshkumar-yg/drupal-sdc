@@ -1,0 +1,36 @@
+{% set icon = '@youngglobes_d/includes/icon.html.twig' %}
+<section class="section range">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">{{ eyebrow }}</div>
+        <h2>{{ title }}</h2>
+      </div>
+      <div class="range-ctrl">
+        <button class="rscroll" data-dir="-1" aria-label="Previous">{{ include(icon, { name: 'arrow' }) }}</button>
+        <button class="rscroll" data-dir="1" aria-label="Next">{{ include(icon, { name: 'arrow' }) }}</button>
+      </div>
+    </div>
+    <div class="range-scroller">
+      {% for d in items %}
+      <article class="rcard">
+        <div class="rslot">
+          <span class="rtag">{{ d.tons }} TON</span>
+          {% if d.image and d.image.url %}<img src="{{ d.image.url }}" alt="{{ d.model }}">{% else %}<div class="rph">{{ d.model }}</div>{% endif %}
+        </div>
+        <div class="rbody">
+          <h3>{{ d.model }}</h3>
+          <div class="rmodel">{{ d.tons }} Tonne Hydraulic Press</div>
+          <div class="specs">
+            <div class="sp"><small>{{ include(icon, { name: 'gauge' }) }} Capacity</small><b>{{ d.tons }} T</b></div>
+            <div class="sp"><small>Stroke</small><b>{{ d.stroke }} mm</b></div>
+            <div class="sp"><small>Daylight</small><b>{{ d.daylight }} mm</b></div>
+            <div class="sp"><small>Bolster</small><b>{{ d.bolster }} mm</b></div>
+          </div>
+          <a class="rlink" href="#">View specifications {{ include(icon, { name: 'arrow', cls: 'ar' }) }}</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

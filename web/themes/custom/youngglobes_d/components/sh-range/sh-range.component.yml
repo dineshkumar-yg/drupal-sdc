@@ -1,0 +1,10 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: SH Press Range
+description: "Horizontal scroller of press platform cards with specs (demo .range markup)."
+status: stable
+props:
+  type: object
+  properties:
+    eyebrow: { type: [string, "null"] }
+    title: { type: string }
+    items: { type: array, default: [] }

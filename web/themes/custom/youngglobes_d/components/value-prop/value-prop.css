@@ -1,0 +1,91 @@
+.value-prop {
+  background: var(--sh-surface, #ffffff);
+  color: var(--sh-text, #14181f);
+}
+.value-prop__inner {
+  padding-block: var(--sh-space-12, 5rem);
+  max-width: var(--sh-container-w, 1200px);
+  text-align: center;
+}
+.value-prop__title {
+  font-family: var(--sh-font-display, inherit);
+  font-size: var(--sh-fs-3xl, 2.25rem);
+  font-weight: var(--sh-fw-bold, 700);
+  line-height: var(--sh-lh-tight, 1.15);
+  color: var(--sh-text, #14181f);
+  margin: 0 auto var(--sh-space-4, 1rem);
+  max-width: 22ch;
+}
+.value-prop__desc {
+  font-size: var(--sh-fs-lg, 1.125rem);
+  color: var(--sh-text-mut, #4b5563);
+  margin: 0 auto var(--sh-space-6, 1.5rem);
+  max-width: 64ch;
+}
+.value-prop__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sh-space-3, 0.75rem);
+  margin-bottom: var(--sh-space-10, 4rem);
+}
+.value-prop__stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  margin-bottom: var(--sh-space-10, 4rem);
+}
+.value-prop__stat {
+  padding-inline: var(--sh-space-8, 3rem);
+  border-left: 1px solid var(--sh-border, #e5e7eb);
+}
+.value-prop__stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.value-prop__stat-num {
+  font-family: var(--sh-font-display, inherit);
+  font-size: var(--sh-fs-2xl, 1.875rem);
+  font-weight: var(--sh-fw-bold, 700);
+  line-height: 1;
+  color: var(--sh-text, #14181f);
+}
+.value-prop__stat-label {
+  display: block;
+  font-size: var(--sh-fs-xs, 0.75rem);
+  letter-spacing: var(--sh-ls-eyebrow, 0.08em);
+  text-transform: uppercase;
+  color: var(--sh-text-mut, #4b5563);
+  margin-top: var(--sh-space-2, 0.5rem);
+}
+.value-prop__trust-title {
+  font-family: var(--sh-font-display, inherit);
+  font-size: var(--sh-fs-xl, 1.5rem);
+  font-weight: var(--sh-fw-semibold, 600);
+  line-height: var(--sh-lh-tight, 1.15);
+  color: var(--sh-text, #14181f);
+  margin: 0 0 var(--sh-space-3, 0.75rem);
+}
+.value-prop__trust-desc {
+  font-size: var(--sh-fs-base, 1rem);
+  color: var(--sh-text-mut, #4b5563);
+  margin: 0 auto;
+  max-width: 56ch;
+}
+
+@media (max-width: 767px) {
+  .value-prop__inner {
+    padding-block: var(--sh-space-8, 3rem);
+  }
+  .value-prop__title {
+    font-size: var(--sh-fs-2xl, 1.875rem);
+  }
+  .value-prop__stats {
+    gap: var(--sh-space-4, 1rem);
+  }
+  .value-prop__stat {
+    padding-inline: var(--sh-space-4, 1rem);
+    border-left: 0;
+  }
+}

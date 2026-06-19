@@ -1,0 +1,5 @@
+// SH CTA Strip
+// Visual styles (.ctastrip / .btn-light / .btn-line) are shared and live in the
+// global base (css/site.scss) because the category landing pages reuse the same
+// strip. This file is the component's SCSS entry point (kept for the SDC pattern).
+@use '../../css/variables' as *;

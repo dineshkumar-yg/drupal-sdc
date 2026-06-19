@@ -1,0 +1,107 @@
+// ============================================================
+//  SINTER HYDRAULICS — Global base (tokens + shared helpers)
+//  Per-section styles live in each SDC: components/<name>/<name>.scss
+// ============================================================
+@use 'variables' as *;
+
+// Runtime design tokens (source of truth for the var()-aliased SCSS vars).
+:root {
+  --orange: #f15a29;
+  --orange-600: #d8481b;
+  --orange-tint: #fdeee8;
+  --ink: #383e42;          // dark grey — primary
+  --ink-900: #23282b;      // deep panels / footer
+  --ink-850: #2b3033;
+  --ink-700: #454b50;
+  --mist: #c5c7c4;         // light grey
+  --mist-200: #e6e7e5;
+  --mist-100: #eeefed;
+  --paper: #f5f5f3;        // warm-neutral off-white
+  --white: #ffffff;
+  --line: #dcdedb;
+  --muted: #71777b;
+
+  --ff-disp: "Saira Condensed", system-ui, sans-serif;
+  --ff-body: "Barlow", system-ui, sans-serif;
+  --maxw: 1280px;
+  --pad: clamp(20px, 4vw, 56px);
+  --shadow-sm: 0 1px 2px rgba(35, 40, 43, .06), 0 2px 8px rgba(35, 40, 43, .05);
+  --shadow-md: 0 6px 24px rgba(35, 40, 43, .10);
+  --shadow-lg: 0 18px 50px rgba(35, 40, 43, .16);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  font-family: $ff-body;
+  color: $ink;
+  background: $paper;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+// ---- Type scale / shared helpers ----
+.display { font-family: $ff-disp; font-weight: 700; line-height: .98; letter-spacing: -.005em; text-transform: none; }
+h1, h2, h3 { font-family: $ff-disp; font-weight: 700; line-height: 1.02; letter-spacing: -.005em; }
+.eyebrow {
+  font-family: $ff-body; font-weight: 600; font-size: 12px; letter-spacing: .18em;
+  text-transform: uppercase; color: $orange;
+  &.ink { color: $muted; }
+}
+.kicker { font-family: $ff-disp; text-transform: uppercase; letter-spacing: .04em; }
+
+.wrap { max-width: $maxw; margin: 0 auto; padding-left: $pad; padding-right: $pad; }
+.section { padding: clamp(56px, 7vw, 104px) 0; }
+.section-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 32px; margin-bottom: 44px; flex-wrap: wrap;
+  h2 { font-size: clamp(30px, 3.6vw, 46px); max-width: 18ch; }
+  p { color: $muted; max-width: 46ch; font-size: 16px; }
+}
+
+// ---- Buttons (shared) ----
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; font-family: $ff-body; font-weight: 600;
+  font-size: 14px; letter-spacing: .02em; padding: 14px 22px; border-radius: 2px; transition: .18s ease;
+  text-transform: uppercase; white-space: nowrap;
+  .ar { transition: transform .18s ease; }
+  &:hover .ar { transform: translateX(4px); }
+}
+.btn-primary { background: $orange; color: #fff; &:hover { background: $orange-600; } }
+.btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .5); &:hover { border-color: #fff; background: rgba(255, 255, 255, .08); } }
+.btn-dark { background: $ink; color: #fff; &:hover { background: $ink-900; } }
+.link-arrow {
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; letter-spacing: .08em;
+  text-transform: uppercase; color: $ink; transition: .18s;
+  .ar { color: $orange; transition: transform .18s; }
+  &:hover { color: $orange; }
+  &:hover .ar { transform: translateX(4px); }
+}
+
+// ---- CTA strip (shared by home sh-cta + category pages) ----
+.ctastrip {
+  background: $orange; color: #fff;
+  .wrap {
+    display: flex; align-items: center; justify-content: space-between; gap: 32px;
+    padding-top: 46px; padding-bottom: 46px; flex-wrap: wrap;
+  }
+  h2 { font-size: clamp(26px, 3vw, 40px); line-height: 1.04; max-width: 20ch; }
+  .btn-light { background: #fff; color: $ink; font-weight: 700; &:hover { background: $ink-900; color: #fff; } }
+  .btn-line { border: 1.5px solid rgba(255, 255, 255, .7); color: #fff; &:hover { background: rgba(255, 255, 255, .12); border-color: #fff; } }
+  .cta-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+}
+
+// ---- Drupal integration ----
+.node--type-page, .node { margin: 0; }
+.node__content { margin: 0; }
+main[role="main"] { display: block; }
+
+@media (max-width: $bp-sm) {
+  .section-head { flex-direction: column; align-items: flex-start; }
+  .ctastrip .wrap { flex-direction: column; gap: 20px; }
+}

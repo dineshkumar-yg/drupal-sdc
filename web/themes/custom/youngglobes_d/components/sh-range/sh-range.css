@@ -1,0 +1,170 @@
+.range {
+  background: var(--ink-900);
+  color: #fff;
+}
+.range .section-head h2 {
+  color: #fff;
+}
+.range .section-head p {
+  color: #aeb2b0;
+}
+
+.range-ctrl {
+  display: flex;
+  gap: 8px;
+}
+.range-ctrl button {
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.15s;
+}
+.range-ctrl button:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.range-scroller {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 300px;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+.range-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.rcard {
+  scroll-snap-align: start;
+  background: var(--ink-850);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: 0.2s;
+}
+.rcard:hover {
+  border-color: rgba(241, 90, 41, 0.55);
+  transform: translateY(-4px);
+}
+.rcard .rslot {
+  position: relative;
+  aspect-ratio: 4/3.1;
+  background: repeating-linear-gradient(135deg, #2f3438 0 14px, #2b3034 14px 28px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.rcard .rslot .rph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  font-family: var(--ff-disp);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--mist);
+  background: var(--ink-900);
+  letter-spacing: 0.02em;
+}
+.rcard image-slot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rcard .rtag {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  font-family: var(--ff-disp);
+  font-weight: 700;
+  background: var(--orange);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 2px;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  z-index: 2;
+}
+.rcard .rbody {
+  padding: 22px;
+}
+.rcard .rbody h3 {
+  font-size: 26px;
+  line-height: 1;
+}
+.rcard .rbody .rmodel {
+  font-size: 13px;
+  color: var(--mist);
+  margin-top: 5px;
+  letter-spacing: 0.02em;
+}
+.rcard .specs {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.rcard .specs .sp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 13.5px;
+}
+.rcard .specs .sp small {
+  color: #9aa0a0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.rcard .specs .sp b {
+  font-family: var(--ff-disp);
+  font-weight: 600;
+  color: #fff;
+  font-size: 15px;
+}
+.rcard .rlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--orange);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rcard .rlink .ar {
+  transition: transform 0.18s;
+}
+.rcard:hover .rlink .ar {
+  transform: translateX(4px);
+}
+
+@media (max-width: 860px) {
+  .range-scroller {
+    grid-auto-columns: 280px;
+  }
+}
+@media (max-width: 520px) {
+  .range-scroller {
+    grid-auto-columns: calc(100vw - 48px);
+  }
+}

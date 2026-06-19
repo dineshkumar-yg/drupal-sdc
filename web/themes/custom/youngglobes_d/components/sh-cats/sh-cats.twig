@@ -1,0 +1,40 @@
+{% set icon = '@youngglobes_d/includes/icon.html.twig' %}
+<section class="section cats" data-screen-label="Products">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">{{ eyebrow }}</div>
+        <h2>{{ title }}</h2>
+      </div>
+      {% if intro %}<p>{{ intro }}</p>{% endif %}
+    </div>
+
+    <div class="cat3">
+      {% for c in cards|filter(c => c.featured) %}
+      <article class="catcard">
+        <div class="cimg"><span class="badge">{{ c.badge }}</span><img src="{{ c.thumb.url }}" alt="{{ c.title }}"></div>
+        <div class="cbody">
+          <h3>{{ c.title }}</h3>
+          <p>{{ c.blurb }}</p>
+          <div class="cmeta"><span class="rng"><b>{{ c.configs }}</b> configurations</span>
+            <a class="link-arrow" href="{{ c.url|default('#') }}">Explore <span class="ar">{{ include(icon, { name: 'arrow' }) }}</span></a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <details class="allcats">
+      <summary>
+        <span>{{ summary_label|default('Browse all 16 press categories') }}</span>
+        <span class="hint">{{ summary_hint|default('150 configurations') }} {{ include(icon, { name: 'arrow', cls: 'chev' }) }}</span>
+      </summary>
+      <div class="catgrid">
+        {% for c in cards %}
+        <a href="{{ c.url|default('#') }}"><span class="ci"><img src="{{ c.thumb.url }}" alt="" loading="lazy"></span>
+          <span class="ct"><b>{{ c.title }}</b><small>{{ c.badge }} · {{ c.configs }} model{{ c.configs > 1 ? 's' }}</small></span></a>
+        {% endfor %}
+      </div>
+    </details>
+  </div>
+</section>

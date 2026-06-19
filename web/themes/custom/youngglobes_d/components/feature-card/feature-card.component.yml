@@ -1,0 +1,15 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: Feature Card
+description: "Single feature — icon + title + description."
+status: stable
+props:
+  type: object
+  properties:
+    icon:
+      type: [string, "null"]
+      default: ""
+    title:
+      type: string
+    description:
+      type: [string, "null"]
+      default: ""

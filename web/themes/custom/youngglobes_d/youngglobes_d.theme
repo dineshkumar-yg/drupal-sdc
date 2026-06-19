@@ -1,0 +1,140 @@
+<?php
+
+/**
+ * @file
+ * Functions to support theming.
+ */
+
+/**
+ * Implements hook_preprocess_page().
+ *
+ * Builds a simple 2-level array of the 'main' menu for the SH Header SDC.
+ */
+function youngglobes_d_preprocess_page(array &$variables): void {
+  $menu_tree = \Drupal::menuTree();
+  $parameters = new \Drupal\Core\Menu\MenuTreeParameters();
+  $parameters->setMaxDepth(2)->onlyEnabledLinks();
+  $tree = $menu_tree->load('main', $parameters);
+  $tree = $menu_tree->transform($tree, [
+    ['callable' => 'menu.default_tree_manipulators:checkAccess'],
+    ['callable' => 'menu.default_tree_manipulators:generateIndexAndSort'],
+  ]);
+
+  $nolink = ['<nolink>', '<none>', '<button>'];
+  $to_url = function ($link) use ($nolink) {
+    $url = $link->getUrlObject();
+    return ($url->isRouted() && in_array($url->getRouteName(), $nolink, TRUE)) ? '#' : $url->toString();
+  };
+  $is_front = \Drupal::service('path.matcher')->isFrontPage();
+  $range_links = _youngglobes_d_range_links();
+
+  $items = [];
+  foreach ($tree as $element) {
+    $children = [];
+    if ($element->hasChildren) {
+      foreach ($element->subtree as $child) {
+        $children[] = [
+          'label' => $child->link->getTitle(),
+          'url' => $to_url($child->link),
+        ];
+      }
+    }
+    $url = $to_url($element->link);
+    $label = $element->link->getTitle();
+    $is_machines = ($label === 'Machines');
+    $is_range = ($label === 'Press Range');
+    // Machines → rich mega menu. Press Range → dropdown built from the
+    // sh_range section content (single source of truth). Others → their own
+    // Drupal menu children.
+    if ($is_machines) {
+      $item_children = [];
+    }
+    elseif ($is_range && $range_links) {
+      $item_children = $range_links;
+    }
+    else {
+      $item_children = $children;
+    }
+    $items[] = [
+      'label' => $label,
+      // Machines navigates to the category landing pages.
+      'url' => $is_machines ? '/categories' : $url,
+      // Home points at '/'; on the front page route ('/node/2') the menu
+      // active-trail does not flag it, so flag it explicitly here.
+      'active' => $element->inActiveTrail || ($is_front && $url === base_path()),
+      'mega' => $is_machines,
+      'children' => $item_children,
+    ];
+  }
+  $variables['main_menu_tree'] = $items;
+  $variables['mega_categories'] = _youngglobes_d_mega_categories();
+}
+
+/**
+ * Press Range dropdown links — CMS-driven from the sh_range section platforms.
+ * Editing the Home page "Press Range" platforms updates this dropdown too.
+ */
+function _youngglobes_d_range_links(): array {
+  $front = \Drupal::config('system.site')->get('page.front');
+  if (!preg_match('#/node/(\d+)#', (string) $front, $m)) {
+    return [];
+  }
+  $node = \Drupal\node\Entity\Node::load($m[1]);
+  if (!$node || !$node->hasField('field_hero_section')) {
+    return [];
+  }
+  $links = [];
+  foreach ($node->get('field_hero_section') as $secItem) {
+    $sec = $secItem->entity;
+    if (!$sec || $sec->bundle() !== 'sh_range') {
+      continue;
+    }
+    foreach ($sec->get('field_items') as $item) {
+      $platform = $item->entity;
+      if (!$platform) {
+        continue;
+      }
+      $tons = $platform->hasField('field_number') ? $platform->get('field_number')->value : '';
+      if ($tons === NULL || $tons === '') {
+        continue;
+      }
+      $links[] = ['label' => $tons . ' Ton', 'url' => '#'];
+    }
+  }
+  return $links;
+}
+
+/**
+ * Sinter product catalogue for the Machines mega menu — CMS-driven.
+ *
+ * Reads the cat_card paragraphs (with their nested cat_product items) from the
+ * front page's "Product Categories" (sh_cats) section, so editing the Home page
+ * cards updates both the page grid and the mega menu (single source of truth).
+ */
+function _youngglobes_d_mega_categories(): array {
+  if (!class_exists('\Drupal\sinter_catalog\Catalog')) {
+    return [];
+  }
+  // Shared catalogue source (also feeds the /categories landing pages); each
+  // category carries a 'slug' so mega-menu links match the route paths.
+  $cats = \Drupal\sinter_catalog\Catalog::categories();
+  foreach ($cats as &$c) {
+    $c['url'] = '/categories/' . $c['slug'];
+  }
+  return $cats;
+}
+
+/**
+ * Implements hook_preprocess_image_widget().
+ */
+function youngglobes_d_preprocess_image_widget(array &$variables): void {
+  $data = &$variables['data'];
+
+  // This prevents image widget templates from rendering preview container HTML
+  // to users that do not have permission to access these previews.
+  // @todo revisit in https://drupal.org/node/953034
+  // @todo revisit in https://drupal.org/node/3114318
+  if (isset($data['preview']['#access']) && $data['preview']['#access'] === FALSE) {
+    unset($data['preview']);
+  }
+}

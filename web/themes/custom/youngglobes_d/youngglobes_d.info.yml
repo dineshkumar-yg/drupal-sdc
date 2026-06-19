@@ -1,0 +1,27 @@
+name: 'YoungGlobes D'
+type: theme
+'base theme': stable9
+version: 1.0.0
+libraries:
+  - youngglobes_d/base
+  - youngglobes_d/messages
+  - youngglobes_d/home
+  - core/normalize
+libraries-extend:
+  user/drupal.user:
+    - youngglobes_d/user
+  core/drupal.dropbutton:
+    - youngglobes_d/dropbutton
+  core/drupal.dialog:
+    - youngglobes_d/dialog
+  file/drupal.file:
+    - youngglobes_d/file
+  core/drupal.item-list:
+    - youngglobes_d/item-list
+  core/drupal.progress:
+    - youngglobes_d/progress
+  core/drupal.tablesort:
+    - youngglobes_d/drupal.tablesort
+description: ''
+core_version_requirement: ^11
+generator: 'starterkit_theme:11.3.12'

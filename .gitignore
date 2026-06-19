@@ -1,0 +1,28 @@
+# Composer-managed (rebuilt via `composer install`)
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+
+# Drupal runtime / sensitive
+/web/sites/*/settings.local.php
+/web/sites/*/settings.php
+/web/sites/*/services.yml
+/web/sites/*/files/
+/web/sites/simpletest/
+/web/sites/*/private/
+
+# Node / build
+node_modules/
+
+# Editor / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

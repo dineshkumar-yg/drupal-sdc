@@ -1,0 +1,24 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: SH Footer
+description: "Site footer: brand + social, link columns, contact block and bottom bar (demo .footer markup)."
+status: stable
+props:
+  type: object
+  properties:
+    brand:
+      type: [object, "null"]
+      description: "{ logo, title, accent, subtitle, blurb, url }"
+    social:
+      type: array
+      default: []
+      description: "[{ icon, aria, url }]"
+    columns:
+      type: array
+      default: []
+      description: "[{ title, links: [{label,url}] }]"
+    contact:
+      type: [object, "null"]
+      description: "{ title, items: [{icon, primary, secondary, url}] }"
+    bottom:
+      type: [object, "null"]
+      description: "{ copyright, links: [{label,url}] }"

@@ -1,0 +1,37 @@
+// SH Hero
+@use '../../css/variables' as *;
+
+.hero {
+  position: relative; background: $ink-900; color: #fff; overflow: hidden;
+  h1 { font-size: clamp(42px, 6.4vw, 84px); line-height: .96; max-width: 16ch; text-wrap: balance; em { font-style: normal; color: $orange; } }
+  p.sub { margin-top: 24px; font-size: clamp(16px, 1.5vw, 19px); max-width: 52ch; color: #d7dad8; line-height: 1.6; }
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+  &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(20, 23, 25, .94) 0%, rgba(22, 25, 27, .80) 38%, rgba(22, 25, 27, .30) 70%, rgba(22, 25, 27, .55) 100%); }
+}
+.hero-inner { position: relative; max-width: $maxw; margin: 0 auto; padding: clamp(64px, 9vw, 120px) $pad clamp(56px, 7vw, 92px); }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 12px; margin-bottom: 24px;
+  .bar { width: 42px; height: 2px; background: $orange; }
+  span { font-weight: 600; font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: #fff; }
+}
+.hero-cta { display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap; }
+.hero-spec {
+  display: flex; gap: clamp(20px, 4vw, 56px); margin-top: 56px; flex-wrap: wrap;
+  .hs {
+    display: flex; flex-direction: column;
+    b { font-family: $ff-disp; font-weight: 700; font-size: clamp(30px, 3.4vw, 42px); line-height: 1; color: #fff; em { color: $orange; font-style: normal; } }
+    small { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: $mist; margin-top: 8px; }
+    & + .hs { padding-left: clamp(20px, 4vw, 56px); border-left: 1px solid rgba(255, 255, 255, .16); }
+  }
+}
+
+@media (max-width: $bp-sm) {
+  .hero-spec { margin-top: 40px; .hs + .hs { padding-left: 0; border-left: none; } }
+}
+@media (max-width: $bp-xs) {
+  .hero-eyebrow span { letter-spacing: .05em; font-size: 10px; }
+  .hero-spec { margin-top: 28px; gap: 16px; }
+}

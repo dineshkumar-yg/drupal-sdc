@@ -1,0 +1,39 @@
+{#
+/**
+ * @file Maps Value Proposition paragraph (+ nested Button/Stat) → value-prop SDC.
+ */
+#}
+
+{# build buttons array from nested Button paragraphs #}
+{% set button_items = [] %}
+{% for item in paragraph.field_buttons %}
+  {% set bp = item.entity %}
+  {% set button_items = button_items|merge([{
+    label: bp.field_label.value,
+    url: bp.field_url.0.url ?? (bp.field_url.value ?? '#'),
+    style: bp.field_style.value|default('primary'),
+  }]) %}
+{% endfor %}
+
+{# build stats array from nested Stat paragraphs #}
+{% set stat_items = [] %}
+{% for item in paragraph.field_stats %}
+  {% set sp = item.entity %}
+  {% set stat_items = stat_items|merge([{
+    number: sp.field_number.value,
+    accent: sp.field_accent.value|default(''),
+    label: sp.field_label.value,
+  }]) %}
+{% endfor %}
+
+{% embed 'youngglobes_d:value-prop' with {
+  title: content.field_vp_title|render|striptags|trim,
+  title_accent: content.field_vp_title_accent|render|striptags|trim,
+  description: content.field_vp_description|render|striptags|trim,
+  buttons: button_items,
+  stats: stat_items,
+  trust_title: content.field_vp_trust_title|render|striptags|trim,
+  trust_accent: content.field_vp_trust_accent|render|striptags|trim,
+  trust_description: content.field_vp_trust_description|render|striptags|trim,
+} %}
+{% endembed %}

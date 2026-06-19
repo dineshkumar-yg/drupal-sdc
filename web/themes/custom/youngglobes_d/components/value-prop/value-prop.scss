@@ -1,0 +1,114 @@
+// =============================================================
+//  VALUE PROPOSITION
+//  Light intro section directly below the hero banner.
+//  Heading + accent · description · CTAs · stats row · trust line.
+//  Uses global --sh-* tokens with safe fallbacks.
+// =============================================================
+
+.value-prop {
+  background: var(--sh-surface, #ffffff);
+  color: var(--sh-text, #14181f);
+
+  &__inner {
+    padding-block: var(--sh-space-12, 5rem);
+    max-width: var(--sh-container-w, 1200px);
+    text-align: center;
+  }
+
+  &__title {
+    font-family: var(--sh-font-display, inherit);
+    font-size: var(--sh-fs-3xl, 2.25rem);
+    font-weight: var(--sh-fw-bold, 700);
+    line-height: var(--sh-lh-tight, 1.15);
+    color: var(--sh-text, #14181f);
+    margin: 0 auto var(--sh-space-4, 1rem);
+    max-width: 22ch;
+  }
+
+  &__desc {
+    font-size: var(--sh-fs-lg, 1.125rem);
+    color: var(--sh-text-mut, #4b5563);
+    margin: 0 auto var(--sh-space-6, 1.5rem);
+    max-width: 64ch;
+  }
+
+  // ---- CTA buttons ----
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sh-space-3, 0.75rem);
+    margin-bottom: var(--sh-space-10, 4rem);
+  }
+
+  // ---- stats row (dividers between items) ----
+  &__stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    margin-bottom: var(--sh-space-10, 4rem);
+  }
+
+  &__stat {
+    padding-inline: var(--sh-space-8, 3rem);
+    border-left: 1px solid var(--sh-border, #e5e7eb);
+
+    &:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
+  &__stat-num {
+    font-family: var(--sh-font-display, inherit);
+    font-size: var(--sh-fs-2xl, 1.875rem);
+    font-weight: var(--sh-fw-bold, 700);
+    line-height: 1;
+    color: var(--sh-text, #14181f);
+  }
+
+  &__stat-label {
+    display: block;
+    font-size: var(--sh-fs-xs, 0.75rem);
+    letter-spacing: var(--sh-ls-eyebrow, 0.08em);
+    text-transform: uppercase;
+    color: var(--sh-text-mut, #4b5563);
+    margin-top: var(--sh-space-2, 0.5rem);
+  }
+
+  // ---- trust line ----
+  &__trust-title {
+    font-family: var(--sh-font-display, inherit);
+    font-size: var(--sh-fs-xl, 1.5rem);
+    font-weight: var(--sh-fw-semibold, 600);
+    line-height: var(--sh-lh-tight, 1.15);
+    color: var(--sh-text, #14181f);
+    margin: 0 0 var(--sh-space-3, 0.75rem);
+  }
+
+  &__trust-desc {
+    font-size: var(--sh-fs-base, 1rem);
+    color: var(--sh-text-mut, #4b5563);
+    margin: 0 auto;
+    max-width: 56ch;
+  }
+}
+
+// -------------------------------------------------------------
+//  Responsive
+// -------------------------------------------------------------
+@media (max-width: 767px) {
+  .value-prop {
+    &__inner { padding-block: var(--sh-space-8, 3rem); }
+    &__title { font-size: var(--sh-fs-2xl, 1.875rem); }
+
+    &__stats {
+      gap: var(--sh-space-4, 1rem);
+    }
+    &__stat {
+      padding-inline: var(--sh-space-4, 1rem);
+      border-left: 0;
+    }
+  }
+}

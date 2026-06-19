@@ -1,0 +1,14 @@
+<section class="section certs">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">{{ eyebrow }}</div>
+        <h2>{{ title }}</h2>
+      </div>
+      {% if intro %}<p>{{ intro }}</p>{% endif %}
+    </div>
+    <div class="cert-strip">
+      {% for c in items %}<div class="cert"><img src="{{ c.image.url }}" alt="{{ c.alt }}"></div>{% endfor %}
+    </div>
+  </div>
+</section>

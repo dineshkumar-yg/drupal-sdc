@@ -1,0 +1,8 @@
+{% set buttons = [] %}
+{% for it in paragraph.field_buttons %}{% set b = it.entity %}
+  {% set buttons = buttons|merge([{ label: b.field_label.value, url: b.field_url.0.url ?? (b.field_url.value ?? '#'), style: b.field_style.value|default('light') }]) %}
+{% endfor %}
+{% embed 'youngglobes_d:sh-cta' with {
+  title: paragraph.field_title.value,
+  buttons: buttons,
+} %}{% endembed %}

@@ -1,0 +1,46 @@
+// ============================================================
+//  Sinter Hydraulics — SCSS variables
+//  Colours/fonts alias the runtime CSS custom properties (defined in :root,
+//  site.scss) so theming still works at runtime. Literal hexes + breakpoints
+//  are SCSS-only (for rgba()/colour math and @media, where var() is invalid).
+// ============================================================
+
+// --- Brand colours (alias --custom-properties) ---
+$orange:      var(--orange);
+$orange-600:  var(--orange-600);
+$orange-tint: var(--orange-tint);
+$ink:         var(--ink);
+$ink-900:     var(--ink-900);
+$ink-850:     var(--ink-850);
+$ink-700:     var(--ink-700);
+$mist:        var(--mist);
+$mist-200:    var(--mist-200);
+$mist-100:    var(--mist-100);
+$paper:       var(--paper);
+$white:       var(--white);
+$line:        var(--line);
+$muted:       var(--muted);
+
+// --- Typography / layout ---
+$ff-disp:   var(--ff-disp);
+$ff-body:   var(--ff-body);
+$maxw:      var(--maxw);
+$pad:       var(--pad);
+$shadow-sm: var(--shadow-sm);
+$shadow-md: var(--shadow-md);
+$shadow-lg: var(--shadow-lg);
+
+// --- Literal brand hexes (rgba()/colour functions) ---
+$c-orange:  #f15a29;
+$c-ink:     #383e42;
+$c-ink-900: #23282b;
+
+// --- Breakpoints ---
+$bp-xl: 1040px;
+$bp-lg: 900px;
+$bp-md: 860px;
+$bp-sm: 680px;
+$bp-xs: 520px;
+// Category landing page–specific breakpoints
+$bp-cat: 1140px;
+$bp-cat-narrow: 580px;

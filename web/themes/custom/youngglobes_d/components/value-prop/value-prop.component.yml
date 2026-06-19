@@ -1,0 +1,64 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: Value Proposition
+description: "Light intro section below the hero — heading with accent, description, CTA buttons, a row of stats and a trust line. Used directly under the home page banner."
+status: stable
+props:
+  type: object
+  properties:
+    title:
+      type: string
+      title: "Title"
+      description: "Main heading (required)."
+    title_accent:
+      type: [string, "null"]
+      default: ""
+      title: "Title accent"
+      description: "Trailing part of the title shown in the brand colour."
+    description:
+      type: [string, "null"]
+      default: ""
+      title: "Description"
+    buttons:
+      type: array
+      title: "Buttons"
+      default: []
+      items:
+        type: object
+        properties:
+          label:
+            type: string
+          url:
+            type: [string, "null"]
+            default: "#"
+          style:
+            type: string
+            enum: ["primary", "ghost"]
+            default: "primary"
+    stats:
+      type: array
+      title: "Stats"
+      default: []
+      items:
+        type: object
+        properties:
+          number:
+            type: string
+          accent:
+            type: [string, "null"]
+            default: ""
+          label:
+            type: string
+    trust_title:
+      type: [string, "null"]
+      default: ""
+      title: "Trust title"
+      description: "Sub-heading for the trust line, e.g. 'Trusted by manufacturers across'."
+    trust_accent:
+      type: [string, "null"]
+      default: ""
+      title: "Trust accent"
+      description: "Highlighted part of the trust title shown in the brand colour."
+    trust_description:
+      type: [string, "null"]
+      default: ""
+      title: "Trust description"

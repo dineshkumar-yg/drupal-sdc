@@ -1,0 +1,18 @@
+{% set icon = '@youngglobes_d/includes/icon.html.twig' %}
+<section class="section why">
+  <div class="wrap">
+    <div class="why-grid">
+      <div class="why-left">
+        <div class="eyebrow">{{ eyebrow }}</div>
+        <h2>{{ title }}</h2>
+        {% if description %}<p>{{ description }}</p>{% endif %}
+        {% if image and image.url %}<div class="why-img"><img src="{{ image.url }}" alt="{{ image.alt }}"></div>{% endif %}
+      </div>
+      <div class="why-items">
+        {% for it in items %}
+        <div class="why-item">{{ include(icon, { name: it.icon|default('target'), cls: 'ic' }) }}<h4>{{ it.title }}</h4><p>{{ it.description }}</p></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

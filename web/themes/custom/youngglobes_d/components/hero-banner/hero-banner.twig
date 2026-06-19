@@ -1,0 +1,70 @@
+{#
+/**
+ * @file Hero Banner
+ *
+ * Props:
+ * - tagline, title (required), title_accent, description
+ * - image { url, alt }      background image (optional)
+ * - bg_color                fallback colour when no image
+ * - variant                 'large' | 'header' | 'range'
+ * - stats_style             'inline' | 'boxed'   (independent of variant)
+ * - buttons []              { label, url, style }
+ * - stats []                { number, accent, label }
+ #}
+
+{% set bg_style = '' %}
+{% if image and image.url %}
+{% set bg_style = 'background-image: url(' ~ image.url ~ ');' %}
+{% elseif bg_color %}
+{% set bg_style = 'background-color: ' ~ bg_color ~ ';' %}
+{% endif %}
+
+<section class="hero hero--{{ variant }}{{ (image and image.url) ? ' hero--has-image' : ' hero--no-image' }}"
+    {% if bg_style %}style="{{ bg_style }}" {% endif %}>
+
+    <div class="hero__scrim" aria-hidden="true"></div>
+
+    <div class="hero__inner sh-container">
+        <div class="hero__content">
+
+            {% if tagline %}
+            <span class="hero__tagline">
+                <span class="hero__rule" aria-hidden="true"></span>{{ tagline }}
+            </span>
+            {% endif %}
+
+            <h1 class="hero__title">
+                {{ title }}{% if title_accent %} <span class="sh-accent">{{ title_accent }}</span>{% endif %}
+            </h1>
+
+            {% if description %}
+            <p class="hero__desc">{{ description }}</p>
+            {% endif %}
+
+            {% if buttons is not empty %}
+            <div class="hero__actions">
+                {% for button in buttons %}
+                <a href="{{ button.url|default('#') }}"
+                    class="sh-btn sh-btn--{{ button.style|default('primary') }}">
+                    {{ button.label }}
+                </a>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if stats is not empty %}
+            <div class="hero__stats hero__stats--{{ stats_style }}">
+                {% for stat in stats %}
+                <div class="hero__stat">
+                    <div class="hero__stat-num">
+                        {{ stat.number }}{% if stat.accent %}<span class="sh-accent">{{ stat.accent }}</span>{% endif %}
+                    </div>
+                    <span class="hero__stat-label">{{ stat.label }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</section>

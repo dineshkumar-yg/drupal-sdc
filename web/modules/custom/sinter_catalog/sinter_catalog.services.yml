@@ -1,0 +1,5 @@
+services:
+  sinter_catalog.twig:
+    class: Drupal\sinter_catalog\Twig\CatalogExtension
+    tags:
+      - { name: twig.extension }

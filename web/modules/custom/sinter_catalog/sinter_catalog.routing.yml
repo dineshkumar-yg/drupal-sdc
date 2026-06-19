@@ -1,0 +1,16 @@
+sinter_catalog.index:
+  path: '/categories'
+  defaults:
+    _controller: '\Drupal\sinter_catalog\Controller\CategoryController::page'
+    _title_callback: '\Drupal\sinter_catalog\Controller\CategoryController::title'
+    slug: ''
+  requirements:
+    _access: 'TRUE'
+
+sinter_catalog.category:
+  path: '/categories/{slug}'
+  defaults:
+    _controller: '\Drupal\sinter_catalog\Controller\CategoryController::page'
+    _title_callback: '\Drupal\sinter_catalog\Controller\CategoryController::title'
+  requirements:
+    _access: 'TRUE'

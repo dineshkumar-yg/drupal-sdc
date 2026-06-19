@@ -1,0 +1,14 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: SH Hero
+description: "Home hero with background image, eyebrow, title+accent, sub, CTAs and spec stats (demo .hero markup)."
+status: stable
+props:
+  type: object
+  properties:
+    eyebrow: { type: [string, "null"] }
+    title: { type: string }
+    title_accent: { type: [string, "null"] }
+    sub: { type: [string, "null"] }
+    image: { type: [object, "null"] }
+    buttons: { type: array, default: [] }
+    specs: { type: array, default: [] }

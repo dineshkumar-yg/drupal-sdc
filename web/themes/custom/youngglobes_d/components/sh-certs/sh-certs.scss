@@ -1,0 +1,15 @@
+// SH Certifications
+@use '../../css/variables' as *;
+
+.certs { background: $paper; }
+.cert-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 8px; }
+.cert {
+  background: $white; border: 1px solid $line; border-radius: 4px; height: 128px; display: flex;
+  align-items: center; justify-content: center; padding: 22px; transition: .18s;
+  &:hover { box-shadow: $shadow-sm; border-color: $mist; }
+  img { max-height: 100%; max-width: 100%; width: auto; object-fit: contain; filter: saturate(.2) contrast(1.02); opacity: .78; transition: .2s; }
+  &:hover img { filter: none; opacity: 1; }
+}
+
+@media (max-width: $bp-xl) { .cert-strip { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: $bp-sm) { .cert-strip { grid-template-columns: repeat(2, 1fr); } }

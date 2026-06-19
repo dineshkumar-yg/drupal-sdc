@@ -1,0 +1,63 @@
+{#
+/**
+ * @file Value Proposition
+ *
+ * Light intro section that sits directly below the hero banner.
+ *
+ * Props:
+ * - title (required), title_accent, description
+ * - buttons []          { label, url, style }
+ * - stats []            { number, accent, label }
+ * - trust_title, trust_accent, trust_description
+ #}
+
+<section class="value-prop">
+    <div class="value-prop__inner sh-container">
+
+        <h2 class="value-prop__title">
+            {{ title }}{% if title_accent %} <span class="sh-accent">{{ title_accent }}</span>{% endif %}
+        </h2>
+
+        {% if description %}
+        <p class="value-prop__desc">{{ description }}</p>
+        {% endif %}
+
+        {% if buttons is not empty %}
+        <div class="value-prop__actions">
+            {% for button in buttons %}
+            <a href="{{ button.url|default('#') }}"
+                class="sh-btn sh-btn--{{ button.style|default('primary') }}">
+                {{ button.label }}
+            </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if stats is not empty %}
+        <div class="value-prop__stats">
+            {% for stat in stats %}
+            <div class="value-prop__stat">
+                <div class="value-prop__stat-num">
+                    {{ stat.number }}{% if stat.accent %}<span class="sh-accent">{{ stat.accent }}</span>{% endif %}
+                </div>
+                <span class="value-prop__stat-label">{{ stat.label }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if trust_title or trust_description %}
+        <div class="value-prop__trust">
+            {% if trust_title %}
+            <h3 class="value-prop__trust-title">
+                {{ trust_title }}{% if trust_accent %} <span class="sh-accent">{{ trust_accent }}</span>{% endif %}
+            </h3>
+            {% endif %}
+            {% if trust_description %}
+            <p class="value-prop__trust-desc">{{ trust_description }}</p>
+            {% endif %}
+        </div>
+        {% endif %}
+
+    </div>
+</section>

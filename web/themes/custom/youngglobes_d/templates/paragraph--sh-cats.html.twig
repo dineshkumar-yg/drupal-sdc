@@ -1,0 +1,19 @@
+{% set cards = [] %}
+{% for it in paragraph.field_items %}{% set e = it.entity %}
+  {% set thumb = e.field_image.entity ? { url: file_url(e.field_image.entity.uri.value) } : null %}
+  {% set cards = cards|merge([{
+    title: e.field_title.value,
+    blurb: e.field_description.value,
+    badge: e.field_badge.value,
+    configs: e.field_configs.value,
+    featured: e.field_featured.value,
+    thumb: thumb,
+    url: sinter_category_url(e.field_title.value),
+  }]) %}
+{% endfor %}
+{% embed 'youngglobes_d:sh-cats' with {
+  eyebrow: paragraph.field_eyebrow.value,
+  title: paragraph.field_title.value,
+  intro: paragraph.field_description.value,
+  cards: cards,
+} %}{% endembed %}

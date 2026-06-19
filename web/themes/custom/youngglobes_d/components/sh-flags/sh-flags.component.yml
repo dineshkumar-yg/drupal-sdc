@@ -1,0 +1,11 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: SH Flags Strip
+description: "Heading + marquee of country flag chips (demo .flags markup)."
+status: stable
+props:
+  type: object
+  properties:
+    title: { type: string }
+    title_accent: { type: [string, "null"] }
+    description: { type: [string, "null"] }
+    flags: { type: array, default: [] }

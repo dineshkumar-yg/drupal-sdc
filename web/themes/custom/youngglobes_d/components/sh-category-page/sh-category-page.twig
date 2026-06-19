@@ -1,0 +1,100 @@
+{#
+/**
+ * @file Category landing page (banner + sidebar + product grid).
+ * Filters / read-more enhanced by js/category.js. Server-rendered + crawlable.
+ */
+#}
+{% set icon = '@youngglobes_d/includes/icon.html.twig' %}
+
+<section class="catpage-banner">
+  {% if banner.image %}<div class="cpb-bg"><img src="{{ banner.image }}" alt=""></div>{% endif %}
+  <div class="cpb-inner">
+    <h1>{{ banner.title }} <em>Press</em></h1>
+    <p class="cpb-sub">{{ banner.blurb }}</p>
+  </div>
+</section>
+
+<div class="catpage-body">
+  <div class="catpage-layout">
+
+    <aside class="cat-sidebar">
+      <div class="csb-head">Press Categories</div>
+      <div class="csb-list">
+        {% for c in sidebar %}
+        <a class="csb-item{{ c.active ? ' active' }}" href="{{ c.url }}">
+          <span class="csb-num">{{ '%02d'|format(c.num) }}</span>
+          <span class="csb-thumb"><img src="{{ c.thumb }}" alt="" loading="lazy"></span>
+          <span class="csb-label">{{ c.name }}</span>
+          <span class="csb-count">{{ c.count }}</span>
+        </a>
+        {% endfor %}
+      </div>
+      <div class="csb-cta">
+        <p>Need help choosing the right press for your production requirements?</p>
+        <a class="btn btn-primary" href="#">Talk to an Engineer</a>
+      </div>
+    </aside>
+
+    <main class="cat-main">
+      <div class="catmain-head">
+        <h2>{{ active.name }} Press</h2>
+        <div class="cdesc-wrap is-collapsed" data-cdesc>
+          <div class="cdesc-body">
+            <p class="catmain-desc">{{ active.blurb }} Browse all {{ active.count }} press configurations available from {{ active.lo }}T to {{ active.hi }}T capacity.</p>
+            <p class="catmain-desc">Sinter Hydraulics manufactures a comprehensive range of {{ active.name|lower }} presses engineered to deliver consistent forming force across every production cycle. Each machine is assembled at our state-of-the-art facility and rigorously tested before dispatch, ensuring performance reliability from the very first stroke.</p>
+            <p class="catmain-desc">Our hydraulic press systems for {{ active.name|lower }} applications are designed for 24/7 continuous operation in demanding industrial environments. With robust welded steel frames, precision-ground cylinder bores, and PLC-controlled automation, these presses meet the exacting requirements of automotive, construction, agriculture, and industrial manufacturing sectors worldwide.</p>
+            <p class="catmain-desc">All Sinter Hydraulics presses carry CE certification and are manufactured in compliance with ISO 9001:2015 quality management standards. Available with optional servo-hydraulic drives delivering energy savings of up to 60%, our machines offer best-in-class tonnage-per-unit-footprint ratios for lean production environments. Contact our engineering team to discuss custom stroke lengths, die heights, and full automation integration tailored to your specific {{ active.name|lower }} production requirements.</p>
+          </div>
+          <div class="cdesc-shade"></div>
+        </div>
+        <button class="cdesc-toggle" data-cdesc-toggle type="button">Read more {{ include(icon, { name: 'arrow', cls: 'chev' }) }}</button>
+      </div>
+
+      <div class="cat-toolbar" data-toolbar>
+        <div class="ct-left">
+          <span class="ct-filter-label">Tonnage:</span>
+          <button class="ct-chip active" data-f="all" type="button">All</button>
+          <button class="ct-chip" data-f="l315" type="button">≤ 315T</button>
+          <button class="ct-chip" data-f="l630" type="button">≤ 630T</button>
+          <button class="ct-chip" data-f="l1250" type="button">≤ 1250T</button>
+          <button class="ct-chip" data-f="h1600" type="button">1600T+</button>
+        </div>
+        <div class="ct-right">
+          <span class="ct-count"><b>{{ active.count }}</b> of {{ active.count }}</span>
+        </div>
+      </div>
+
+      <div class="prd-grid" data-grid>
+        {% for p in active.products %}
+        <article class="prd-card" data-ton="{{ p.ton }}">
+          <a class="prd-img" href="#">
+            <span class="prd-ton-badge">{{ p.ton }}T</span>
+            <img src="{{ p.thumb }}" alt="{{ p.name }}" loading="lazy">
+            <div class="prd-overlay"><span class="prd-overlay-cta">View details {{ include(icon, { name: 'arrow' }) }}</span></div>
+          </a>
+          <div class="prd-body">
+            <div class="prd-cat-tag">{{ active.short }}</div>
+            <h3>{{ p.name }} Press</h3>
+            <div class="prd-actions">
+              <a class="btn btn-outline btn-sm" href="#">View Details</a>
+              <a class="btn btn-primary btn-sm" href="#">Request Quote</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </main>
+
+  </div>
+</div>
+
+{% if cta %}
+<section class="ctastrip">
+  <div class="wrap">
+    <h2>{{ cta.title }}</h2>
+    <div class="cta-actions">
+      {% for b in cta.buttons %}<a class="btn btn-{{ b.style|default('light') }}" href="{{ b.url|default('#') }}">{{ b.label }}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

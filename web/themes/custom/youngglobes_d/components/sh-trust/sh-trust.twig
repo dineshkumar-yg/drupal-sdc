@@ -1,0 +1,8 @@
+{% set icon = '@youngglobes_d/includes/icon.html.twig' %}
+<section class="trust">
+  <div class="wrap"><div class="trust-row">
+    {% for it in items %}
+      <div class="ti">{{ include(icon, { name: it.icon|default('layers'), cls: 'ic' }) }}<div><b>{{ it.big }}</b><small>{{ it.small }}</small></div></div>
+    {% endfor %}
+  </div></div>
+</section>

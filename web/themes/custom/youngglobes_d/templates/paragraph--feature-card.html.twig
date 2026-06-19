@@ -1,0 +1,12 @@
+{#
+/**
+ * @file
+ * Maps Feature Card paragraph fields → feature-card SDC props.
+ */
+#}
+{% embed 'youngglobes_d:feature-card' with {
+  icon: content.field_icon|render|striptags|trim,
+  title: content.field_title|render|striptags|trim,
+  description: content.field_description|render|striptags|trim,
+} %}
+{% endembed %}

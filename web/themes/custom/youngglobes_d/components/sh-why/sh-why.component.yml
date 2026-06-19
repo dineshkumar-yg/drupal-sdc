@@ -1,0 +1,12 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: SH Why Choose
+description: "Why-choose split: copy + image on the left, icon feature items on the right (demo .why markup)."
+status: stable
+props:
+  type: object
+  properties:
+    eyebrow: { type: [string, "null"] }
+    title: { type: string }
+    description: { type: [string, "null"] }
+    image: { type: [object, "null"] }
+    items: { type: array, default: [] }
